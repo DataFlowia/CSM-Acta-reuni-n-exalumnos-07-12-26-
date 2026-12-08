@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Centro de Exalumnos Colegio San Mateo · Red Sanmateína | Dashboard Ejecutivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-surface: #07090e;
+      --bg-card: #0b0e16;
+      --bg-card-hover: #0f1420;
+      --cyan: #00f0ff;
+      --cyan-dim: rgba(0, 240, 255, 0.14);
+      --magenta: #ff007f;
+      --magenta-dim: rgba(255, 0, 127, 0.14);
+      --text-primary: #f4f7fb;
+      --text-secondary: #a6b2c6;
+      --text-muted: #6c7a93;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    @property --border-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-pure);
+      color: var(--text-primary);
+      font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-pure);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 240, 255, 0.06), transparent 32%),
+        radial-gradient(circle at 88% 25%, rgba(255, 0, 127, 0.06), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(0, 240, 255, 0.04), transparent 40%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-title, .badge-pill {
+      font-family: 'Quicksand', 'Roboto', sans-serif;
+    }
+
+    /* Sticky Corporate Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      padding: 0.85rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .brand-logo {
+      height: 48px;
+      width: auto;
+      max-width: 190px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: #ffffff;
+      padding: 3px 8px;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--cyan), #ffffff 55%, var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-control {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-control:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-control.magenta-btn {
+      border-color: rgba(255, 0, 127, 0.35);
+    }
+
+    .btn-control.magenta-btn:hover {
+      border-color: var(--magenta);
+      background: rgba(255, 0, 127, 0.14);
+      box-shadow: 0 0 14px rgba(255, 0, 127, 0.28);
+    }
+
+    /* Main Layout */
+    .main-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    /* Neon Perimeter Card Wrapper */
+    .neon-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+      isolation: isolate;
+    }
+
+    .neon-card::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: calc(var(--radius-lg) + 1.5px);
+      padding: 1.75px;
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0%,
+        transparent 58%,
+        var(--cyan) 74%,
+        var(--magenta) 88%,
+        var(--cyan) 100%
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .neon-card:hover {
+      background: var(--bg-card-hover);
+      box-shadow: 0 10px 30px -12px rgba(0, 240, 255, 0.18), 0 8px 24px -14px rgba(255, 0, 127, 0.18);
+    }
+
+    .neon-card:hover::before {
+      opacity: 1;
+      animation: perimeterSpin 2.6s linear infinite;
+    }
+
+    @keyframes perimeterSpin {
+      to {
+        --border-angle: 360deg;
+      }
+    }
+
+    .kpi-card {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1.15;
+    }
+
+    .kpi-value.magenta {
+      color: var(--magenta);
+    }
+
+    .kpi-foot {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Collapsible Accordion Cards */
+    .accordion-card {
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-header:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: -2px;
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 0.5rem;
+      border-radius: 10px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: linear-gradient(135deg, var(--cyan-dim), var(--magenta-dim));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      color: var(--cyan);
+    }
+
+    .accordion-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--magenta-dim);
+      color: #ff5ca8;
+      border: 1px solid rgba(255, 0, 127, 0.35);
+      letter-spacing: 0.04em;
+    }
+
+    .badge-pill.cyan {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border-color: rgba(0, 240, 255, 0.35);
+    }
+
+    .chevron-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+      flex-shrink: 0;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .accordion-card.is-open .chevron-icon {
+      transform: rotate(180deg);
+      border-color: var(--magenta);
+      color: var(--magenta);
+    }
+
+    /* Smooth Height & Opacity Collapse via CSS Grid */
+    .accordion-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .accordion-card.is-open .accordion-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-body {
+      padding: 0.25rem 1.4rem 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cyan);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-item span {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    /* Executive Summary Prose */
+    .summary-box {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .summary-box p strong {
+      color: var(--text-primary);
+    }
+
+    .highlight-cyan {
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .highlight-magenta {
+      color: #ff4da6;
+      font-weight: 600;
+    }
+
+    /* Topic Blocks Grid */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .topic-subcard {
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .topic-subcard:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+    }
+
+    .topic-subcard h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1.35;
+    }
+
+    .topic-detail {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .topic-detail strong {
+      color: var(--text-primary);
+    }
+
+    .topic-resolution {
+      margin-top: auto;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.08), rgba(255, 0, 127, 0.08));
+      border-left: 3px solid var(--magenta);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    /* Timeline / Milestones */
+    .timeline-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .timeline-date {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--magenta);
+    }
+
+    .timeline-content h4 {
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      margin-bottom: 0.15rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Table & Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 1rem 0 0.85rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.88rem;
+    }
+
+    thead {
+      background: rgba(0, 240, 255, 0.07);
+    }
+
+    th {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    td strong {
+      color: var(--text-primary);
+    }
+
+    .status-tag {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-alta {
+      background: rgba(255, 0, 127, 0.16);
+      color: #ff5ca8;
+      border: 1px solid rgba(255, 0, 127, 0.4);
+    }
+
+    .status-ejecucion {
+      background: rgba(0, 240, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+    }
+
+    .status-media {
+      background: rgba(255, 255, 255, 0.08);
+      color: #d6e0f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Pending Checklist */
+    .pending-list {
+      margin-top: 1rem;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .pending-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .pending-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--magenta);
+      box-shadow: 0 0 8px var(--magenta);
+      margin-top: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    /* Corporate Footer */
+    .app-footer {
+      border-top: 1px solid rgba(255, 0, 127, 0.22);
+      background: #030407;
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .app-footer a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .app-footer a:hover {
+      color: var(--magenta);
+      text-decoration: underline;
+    }
+
+    /* Mobile First Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 0.8rem 1rem;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+
+      .accordion-header {
+        padding: 1rem 1.1rem;
+      }
+
+      .accordion-body {
+        padding: 0.2rem 1.1rem 1.2rem;
+      }
+
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Branding -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img
+          class="brand-logo"
+          alt="Logo Red Sanmateína · Nuestra Comunidad"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMTUwIiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjE1MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIxNTAiIGZpbGw9IiNmZmZmZmYiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3Miw3NSkiPjxwb2x5Z29uIHBvaW50cz0iMCwtNjIgNCwtNDUgMjEsLTQ5IDgsLTM2IDE3LC0yMSAwLC0zMCAtMTcsLTIxIC04LC0zNiAtMjEsLTQ5IC00LC00NSIgZmlsbD0iI2RhOTcyMiIvPjxwYXRoIGQ9Ik0tNDQsLTE4IEMtNTgsLTUgLTU4LDIwIC00NSwzNCBDLTM4LDI0IC0yOCwxNyAtMTYsMTcgQy0yMSwxMCAtMjMsMSAtMTcsLTcgQy0yNCwtMTcgLTM1LC0yMCAtNDQsLTE4IHoiIGZpbGw9IiMyZTdkMzIiLz48Y2lyY2xlIGN4PSItMzMiIGN5PSItMjgiIHI9IjciIGZpbGw9IiMyZTdkMzIiLz48cGF0aCBkPSJNNDQsLTE4IEM1OCwtNSA1OCwyMCA0NSwzNCBDMzgsMjQgMjgsMTcgMTYsMTcgQzIxLDEwIDIzLDEgMTcsLTcgQzI0LC0xNyAzNSwtMjAgNDQsLTE4IHoiIGZpbGw9IiMwMDY2Y2MiLz48Y2lyY2xlIGN4PSIzMyIgY3k9Ii0yOCIgcj0iNyIgZmlsbD0iIzAwNjZjYyIvPjxwYXRoIGQ9Ik0tMzgsNDIgQy0yNiw1MyAtOCw1NiAxMCw1MSBDMjQsNDcgMzYsMzggNDMsMjcgQzMzLDMwIDIzLDI4IDE0LDIyIEM0LDE2IC04LDE2IC0xOCwyMyBDLTI1LDI4IC0zMywzNSAtMzgsNDIgeiIgZmlsbD0iI2IzMTQxYyIvPjxjaXJjbGUgY3g9Ii0yMyIgY3k9IjM2IiByPSI2LjUiIGZpbGw9IiNiMzE0MWMiLz48cGF0aCBkPSJNLTEyLDI0IEMtMiwyMCAxMCwyMyAxOCwzMCBDMjYsMzcgMzYsMzkgNDQsMzYgQzM2LDQ5IDE4LDU2IDAsNTQgQy0xMSw1MyAtMTgsNDcgLTEyLDI0IHoiIGZpbGw9IiM3ZDI2YzIiLz48Y2lyY2xlIGN4PSI2IiBjeT0iMzciIHI9IjYuNSIgZmlsbD0iIzdkMjZjMiIvPjxwYXRoIGQ9Ik0tMjgsLTggQy0xMiwtMTYgMTAsLTEyIDIyLDIgQzMwLDExIDI0LDIyIDgsMjAgQy04LDE4IC0yMCw4IC0yOCwtOCB6IiBmaWxsPSIjMTI0Zjc4Ii8+PC9nPjx0ZXh0IHg9IjE0NSIgeT0iNDYiIGZvbnQtZmFtaWx5PSJRdWlja3NhbmQsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzNiIgZmlsbD0iIzA4Mjc0NyI+UmVkPC90ZXh0Pjx0ZXh0IHg9IjE0NSIgeT0iODgiIGZvbnQtZmFtaWx5PSJRdWlja3NhbmQsIFJvYm90bywgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI0NCIgZmlsbD0iIzA4Mjc0NyI+U2FubWF0ZWnDrWE8L3RleHQ+PGxpbmUgeDE9IjE0NSIgeTE9IjEwNSIgeDI9IjE5NSIgeTI9IjEwNSIgc3Ryb2tlPSIjZGE5NzIyIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHRleHQgeD0iMjA2IiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJSb2JvdG8sIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMTUiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMDgyNzQ3Ij5OVUVTVFJBIENPTVVO SURBRDwvdGV4dD48bGluZSB4MT0iMzk1IiB5MT0iMTA1IiB4Mj0iNDQ1IiB5Mj0iMTA1IiBzdHJva2U9IiNkYTk3MjIiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTQ1LDEyNiBDMjQwLDExMCAzNDUsMTEwIDQ0NSwxMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhOTcyMiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4="
+        />
+        <div class="brand-text">
+          <span class="brand-title">Centro de Exalumnos Colegio San Mateo · Red Sanmateína</span>
+          <span class="brand-subtitle">Dominio Aprobado: redsanmateina · Acta de Reunión 07-12-2026</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="btn-control" id="expandAllBtn">Expandir Todo</button>
+        <button type="button" class="btn-control magenta-btn" id="collapseAllBtn">Colapsar Todo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- KPI Overview Strip -->
+    <section class="kpi-grid" aria-label="Indicadores Clave de la Sesión">
+      <article class="neon-card kpi-card">
+        <span class="kpi-label">Base Societaria Objetivo</span>
+        <div class="kpi-value">25 Integrantes</div>
+        <span class="kpi-foot">15 inscritos 2018 + 10 activos actuales</span>
+      </article>
+
+      <article class="neon-card kpi-card">
+        <span class="kpi-label">Aporte Inicial Reembolsable</span>
+        <div class="kpi-value magenta">$10k – $20k</div>
+        <span class="kpi-foot">Libros legales, dominio, hosting y web</span>
+      </article>
+
+      <article class="neon-card kpi-card">
+        <span class="kpi-label">Identidad Digital Aprobada</span>
+        <div class="kpi-value">Censo Sanmateíno</div>
+        <span class="kpi-foot">Logo Red Sanmateína + dominio redsanmateina</span>
+      </article>
+
+      <article class="neon-card kpi-card">
+        <span class="kpi-label">Plazo Fatal de Ejecución</span>
+        <div class="kpi-value magenta">Cierre 2026</div>
+        <span class="kpi-foot">Sesiones tentativas: 15, 17 y 22 Dic</span>
+      </article>
+    </section>
+
+    <!-- 1. Encabezado Formal -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">01</span>
+          <h2 class="accordion-title">Encabezado Formal de la Sesión</h2>
+          <span class="badge-pill cyan">Modalidad Híbrida</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <div class="meta-grid">
+              <div class="meta-item">
+                <strong>Institución</strong>
+                <span>Centro de Exalumnos Colegio San Mateo</span>
+              </div>
+              <div class="meta-item">
+                <strong>Tipo de Reunión</strong>
+                <span>Sesión de trabajo / Asamblea de renovación de directivos</span>
+              </div>
+              <div class="meta-item">
+                <strong>Fecha y Hora</strong>
+                <span>7 de diciembre de 2026 · 19:06 horas</span>
+              </div>
+              <div class="meta-item">
+                <strong>Modalidad / Lugar</strong>
+                <span>Híbrida (Presencial y en línea vía WhatsApp)</span>
+              </div>
+              <div class="meta-item">
+                <strong>Asistentes Registrados</strong>
+                <span>Luis Fonseca, Mauricio Negrete, Jaime Sotomayor, dos expertos ciudadanos y participantes vía WhatsApp</span>
+              </div>
+              <div class="meta-item">
+                <strong>Inasistencias Mencionadas</strong>
+                <span>Roberto Hadida, Jorge Kutcher (depuración comité) · Resto [Por confirmar]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Resumen Ejecutivo -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">02</span>
+          <h2 class="accordion-title">Resumen Ejecutivo</h2>
+          <span class="badge-pill">Síntesis Estratégica</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <div class="summary-box">
+              <p>
+                La sesión tuvo como objetivo principal ordenar el marco jurídico, operativo y comunicacional del <strong>Centro de Exalumnos del Colegio San Mateo</strong>, dando continuidad a la <span class="highlight-cyan">personalidad jurídica constituida el 24 de enero de 2018</span> y vigente en los registros municipales para habilitar su funcionamiento pleno (activación de RUT y apertura de cuentas bancarias). Junto con definir el esquema de renovación del directorio y la incorporación de <strong>Mauricio Negrete</strong> al liderazgo de dicha asamblea, se aprobaron definiciones clave de identidad digital, financiamiento inicial y gobernanza interna.
+              </p>
+              <p>
+                Entre las resoluciones de mayor impacto destacan: el cambio de nombre de la aplicación <strong>"Gran Censo 2026"</strong> a <span class="highlight-magenta">"Censo Sanmateíno"</span>, la aprobación del logotipo y dominio de <span class="highlight-cyan">Red Sanmateína</span> (<strong>redsanmateina</strong>), la notificación formal a las autoridades del Colegio San Mateo sobre el lanzamiento de la campaña de censo, la depuración del grupo de WhatsApp del comité excluyendo a miembros inasistentes (como Roberto Hadida y Jorge Kutcher) y el establecimiento de un aporte voluntario reembolsable de <span class="highlight-magenta">$10.000 o $20.000 por integrante</span> para financiar libros legales y servicios digitales iniciales. Todas las actividades acordadas quedaron fijadas con plazo de cierre dentro del año <strong>2026</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Puntos Clave Tratados -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">03</span>
+          <h2 class="accordion-title">Puntos Clave Tratados (Desarrollo en Detalle)</h2>
+          <span class="badge-pill cyan">5 Bloques Temáticos</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <div class="topics-grid">
+
+              <article class="topic-subcard">
+                <h3>1. Continuidad de Personalidad Jurídica (2018)</h3>
+                <p class="topic-detail"><strong>Contexto:</strong> Revisión de estatutos y acta constitutiva del 24 de enero de 2018 junto al presidente provisional / en ejercicio.</p>
+                <p class="topic-detail"><strong>Análisis:</strong> Aprovechar la entidad vigente en registro municipal en lugar de constituir desde cero, habilitando RUT y cuentas bancarias.</p>
+                <div class="topic-resolution"><strong>Resolución:</strong> Dar continuidad a la estructura 2018 mediante asamblea de renovación con liderazgo de Mauricio Negrete.</div>
+              </article>
+
+              <article class="topic-subcard">
+                <h3>2. Integración del Directorio (15 + 10) y Depuración</h3>
+                <p class="topic-detail"><strong>Contexto:</strong> Conformación del libro de socios y evaluación de asistencia de los integrantes del comité.</p>
+                <p class="topic-detail"><strong>Análisis:</strong> Convocar a los 15 históricos de 2018 más 10 miembros activos (total 25; base operativa 9 a 15). Revisión de inasistencias reiteradas.</p>
+                <div class="topic-resolution"><strong>Resolución:</strong> Constituir junta con los asistentes presentes y eliminar del grupo WhatsApp del comité a inasistentes (ej. Roberto Hadida y Jorge Kutcher).</div>
+              </article>
+
+              <article class="topic-subcard">
+                <h3>3. Financiamiento Inicial Reembolsable y Libros</h3>
+                <p class="topic-detail"><strong>Contexto:</strong> Necesidad inmediata de libros legales (actas y socios) e infraestructura digital antes de contar con caja.</p>
+                <p class="topic-detail"><strong>Análisis:</strong> Cubrir adquisición de libros, dominio, hosting y página web, además de inscribir cargos en registro público.</p>
+                <div class="topic-resolution"><strong>Resolución:</strong> Solicitar donación de $10.000 o $20.000 por persona, reembolsable cuando exista caja institucional.</div>
+              </article>
+
+              <article class="topic-subcard">
+                <h3>4. Identidad Digital, Logo y Dominio Red Sanmateína</h3>
+                <p class="topic-detail"><strong>Contexto:</strong> Revisión de activos digitales del empadronamiento de exalumnos e imagen institucional.</p>
+                <p class="topic-detail"><strong>Análisis:</strong> Renombrar la aplicación web, aprobar identidad visual (logo adjunto) y dominio (<strong>redsanmateina</strong>) y comunicar formalmente al colegio.</p>
+                <div class="topic-resolution"><strong>Resolución:</strong> Aprobado cambio a "Censo Sanmateíno", logo y dominio de Red Sanmateína, y notificación oficial al Colegio San Mateo.</div>
+              </article>
+
+              <article class="topic-subcard">
+                <h3>5. Cronograma Diciembre y Cierre Anual 2026</h3>
+                <p class="topic-detail"><strong>Contexto:</strong> Definición de ventanas operativas y trazabilidad digital de asistencia para validar acuerdos.</p>
+                <p class="topic-detail"><strong>Análisis:</strong> Uso de formulario digital de registro y fijación de fechas tentativas de asamblea en diciembre.</p>
+                <div class="topic-resolution"><strong>Resolución:</strong> Fechas propuestas 15, 17 y 22 de diciembre; todas las actividades acordadas deben quedar cerradas en 2026.</div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Hitos Importantes y Fechas Críticas -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">04</span>
+          <h2 class="accordion-title">Hitos Importantes y Fechas Críticas</h2>
+          <span class="badge-pill">Hoja de Ruta</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <div class="timeline-list">
+              <div class="timeline-row">
+                <span class="timeline-date">24 de enero de 2018</span>
+                <div class="timeline-content">
+                  <h4>Acta Constitutiva y Plataforma Ciudadana</h4>
+                  <p>Base jurídica vigente en registros municipales sobre la cual se ejecuta la continuidad institucional sin constituir desde cero.</p>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-date">07 de diciembre de 2026</span>
+                <div class="timeline-content">
+                  <h4>Sesión Híbrida de Definiciones Estratégicas</h4>
+                  <p>Aprobación de Censo Sanmateíno, logo y dominio Red Sanmateína, aportes reembolsables ($10k-$20k) y depuración del comité.</p>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-date">15, 17 y 22 de dic. 2026</span>
+                <div class="timeline-content">
+                  <h4>Ventana de Sesiones / Asambleas de Validación</h4>
+                  <p>Instancias propuestas para presentación de costos, registro digital de asistentes y validación formal del directorio.</p>
+                </div>
+              </div>
+              <div class="timeline-row">
+                <span class="timeline-date">Antes del 31 de dic. 2026</span>
+                <div class="timeline-content">
+                  <h4>Cierre Fatal de Actividades Acordadas</h4>
+                  <p>Plazo límite fijado para completar inscripción registral, libros legales, web/dominio redsanmateina, Censo Sanmateíno y aviso al Colegio.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tabla de Acuerdos y Tareas -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">05</span>
+          <h2 class="accordion-title">Tabla de Acuerdos y Tareas (Plan de Acción)</h2>
+          <span class="badge-pill cyan">8 Compromisos</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <div class="filter-bar">
+              <div class="filter-pills" role="group" aria-label="Filtrar tareas por estado">
+                <button type="button" class="filter-pill active" data-filter="all">Todos (8)</button>
+                <button type="button" class="filter-pill" data-filter="alta">Prioridad Alta</button>
+                <button type="button" class="filter-pill" data-filter="ejecucion">Aprobado / En Ejecución</button>
+                <button type="button" class="filter-pill" data-filter="media">Media-Alta</button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table id="tasksTable">
+                <thead>
+                  <tr>
+                    <th style="width: 52px;">N°</th>
+                    <th>Acuerdo / Tarea Específica</th>
+                    <th style="width: 210px;">Responsable(s)</th>
+                    <th style="width: 170px;">Plazo</th>
+                    <th style="width: 175px;">Estado / Prioridad</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-priority="alta">
+                    <td><strong>01</strong></td>
+                    <td>Coordinar renovación del directorio, convocar a integrantes históricos (15) y activos (10) y liderar asambleas.</td>
+                    <td>Mauricio Negrete / Jaime Sotomayor [Por confirmar]</td>
+                    <td>Cierre en 2026</td>
+                    <td><span class="status-tag status-alta">Pendiente · Alta</span></td>
+                  </tr>
+                  <tr data-priority="alta">
+                    <td><strong>02</strong></td>
+                    <td>Validar directorio e inscribir cargos y firmar instrumentos en el registro público y municipal.</td>
+                    <td>Equipo Legal / Comité Electoral [Por confirmar]</td>
+                    <td>Cierre en 2026</td>
+                    <td><span class="status-tag status-alta">Pendiente · Alta</span></td>
+                  </tr>
+                  <tr data-priority="alta">
+                    <td><strong>03</strong></td>
+                    <td>Eliminar del grupo de WhatsApp del comité a integrantes inasistentes (ej. Roberto Hadida y Jorge Kutcher).</td>
+                    <td>[Por confirmar]</td>
+                    <td>Cierre en 2026 (Inmediato)</td>
+                    <td><span class="status-tag status-alta">Pendiente · Alta</span></td>
+                  </tr>
+                  <tr data-priority="alta">
+                    <td><strong>04</strong></td>
+                    <td>Recaudar donación reembolsable de $10.000 o $20.000 por persona para libros legales (actas y socios), dominio, hosting y web.</td>
+                    <td>[Por confirmar]</td>
+                    <td>Cierre en 2026</td>
+                    <td><span class="status-tag status-alta">Pendiente · Alta</span></td>
+                  </tr>
+                  <tr data-priority="ejecucion">
+                    <td><strong>05</strong></td>
+                    <td>Ejecutar cambio de título de aplicación <strong>"Gran Censo 2026"</strong> a <strong>"Censo Sanmateíno"</strong> y habilitar dominio <strong>redsanmateina</strong> y logo aprobado de <strong>Red Sanmateína</strong>.</td>
+                    <td>[Por confirmar]</td>
+                    <td>Cierre en 2026</td>
+                    <td><span class="status-tag status-ejecucion">Aprobado · En ejecución</span></td>
+                  </tr>
+                  <tr data-priority="alta">
+                    <td><strong>06</strong></td>
+                    <td>Informar oficialmente a las autoridades del Colegio San Mateo sobre el lanzamiento de la campaña de Censo.</td>
+                    <td>[Por confirmar]</td>
+                    <td>Cierre en 2026</td>
+                    <td><span class="status-tag status-alta">Pendiente · Alta</span></td>
+                  </tr>
+                  <tr data-priority="media">
+                    <td><strong>07</strong></td>
+                    <td>Preparar y enviar formulario digital de registro y asistencia para las próximas reuniones/asambleas.</td>
+                    <td>Jaime Sotomayor / Soporte [Por confirmar]</td>
+                    <td>15 al 22 de dic. 2026</td>
+                    <td><span class="status-tag status-media">Pendiente · Media-Alta</span></td>
+                  </tr>
+                  <tr data-priority="media">
+                    <td><strong>08</strong></td>
+                    <td>Presentar informes alternativos y detalle de costos de nuevos directivos y libros contables.</td>
+                    <td>Jaime Sotomayor / Finanzas [Por confirmar]</td>
+                    <td>Próxima sesión (15 dic.)</td>
+                    <td><span class="status-tag status-media">Pendiente · Media-Alta</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Temas Pendientes -->
+    <section class="neon-card accordion-card is-open">
+      <button type="button" class="accordion-header" aria-expanded="true">
+        <div class="accordion-title-wrap">
+          <span class="section-index">06</span>
+          <h2 class="accordion-title">Temas Pendientes para Próxima Sesión</h2>
+          <span class="badge-pill">Seguimiento</span>
+        </div>
+        <span class="chevron-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="accordion-collapse">
+        <div class="accordion-inner">
+          <div class="accordion-body">
+            <ul class="pending-list">
+              <li>
+                <span class="pending-dot"></span>
+                <span>Confirmar la fecha definitiva entre las alternativas propuestas (<strong>15, 17 o 22 de diciembre de 2026</strong>) y verificar el cierre íntegro de tareas antes de fin de año.</span>
+              </li>
+              <li>
+                <span class="pending-dot"></span>
+                <span>Rendir cuenta de la recaudación de aportes reembolsables ($10.000 / $20.000), compra de libros legales (actas y socios), hosting/dominio <strong>redsanmateina</strong> y puesta en marcha de la página web.</span>
+              </li>
+              <li>
+                <span class="pending-dot"></span>
+                <span>Revisar los informes alternativos y el detalle de costos asociados a nuevos directivos y libros contables.</span>
+              </li>
+              <li>
+                <span class="pending-dot"></span>
+                <span>Depurar la nómina exacta de los 15 inscritos de 2018 más los 10 miembros activos y confirmar la inscripción registral para activar RUT y cuentas bancarias.</span>
+              </li>
+              <li>
+                <span class="pending-dot"></span>
+                <span>Verificar la recepción del aviso formal por parte de las autoridades del Colegio San Mateo respecto al lanzamiento de la campaña <strong>Censo Sanmateíno</strong>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="app-footer">
+    <a href="mailto:exalumnos@sanmateo.cl">exalumnos@sanmateo.cl</a>
+  </footer>
+
+  <script>
+    (function () {
+      const accordionCards = document.querySelectorAll('.accordion-card');
+      const expandAllBtn = document.getElementById('expandAllBtn');
+      const collapseAllBtn = document.getElementById('collapseAllBtn');
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const taskRows = document.querySelectorAll('#tasksTable tbody tr');
+
+      // Toggle individual accordion cards
+      accordionCards.forEach((card) => {
+        const headerBtn = card.querySelector('.accordion-header');
+        headerBtn.addEventListener('click', () => {
+          const isOpen = card.classList.toggle('is-open');
+          headerBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+      });
+
+      // Expand / Collapse all controls
+      expandAllBtn.addEventListener('click', () => {
+        accordionCards.forEach((card) => {
+          card.classList.add('is-open');
+          card.querySelector('.accordion-header').setAttribute('aria-expanded', 'true');
+        });
+      });
+
+      collapseAllBtn.addEventListener('click', () => {
+        accordionCards.forEach((card) => {
+          card.classList.remove('is-open');
+          card.querySelector('.accordion-header').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Interactive Priority Filter for Action Items Table
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          filterPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          const filter = pill.getAttribute('data-filter');
+          taskRows.forEach((row) => {
+            if (filter === 'all' || row.getAttribute('data-priority') === filter) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
